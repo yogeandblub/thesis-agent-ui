@@ -9,6 +9,7 @@ statements, the agencies' published case studies, and our screen recording of th
 - **[P] Published:** Robinhood or its agency said it. Cite the source.
 - **[O] Observed:** seen in the shipped app (recording 2026-10-07, or later captures).
 - **[I] Inferred:** our reading of [P] and [O]. Contestable. Never present as Robinhood's words.
+- **[A] Artifact:** read from a file in the shipped app package. See `robinhood-app-teardown.md`.
 
 Write the thesis and case study in the same terms: "Robinhood's system as observed", not
 "Robinhood's guidelines".
@@ -104,20 +105,28 @@ alignment rule for all behavioral copy.
 
 ## 5. Product foundations [O]
 
+> **Superseded by measurement (2026-10-21):** `robinhood-design-system.md` has the measured palette,
+> type scale, spacing, shape, motion and component specs. The values below are the early recording-based
+> estimates and are kept for history.
+
 From the Figma library (see `figma.md`, ADR-0003). Sampled at 1pt = 1px, 440pt iPhone frame.
 
 - **Color:** black text `#000000`, secondary `#5D6261`, borders `#E2E5E4`, soft surface `#FBFBFB`,
-  positive `#0FE110`, negative `#EF3805`, gold `#FAD68C`.
+  positive `#00C805` [A], negative `#EF3805`, gold `#FAD68C`.
 - **Type scale:** 32 / 24 / 22 / 17 / 15 / 13 / 12. Display for balances; Body 15 is the workhorse.
 - **Spacing:** 2–40; radius 6 / 8 / 12 / 16 / full.
 - **Elevation:** one shadow, used only on floating elements (tab bar, search, chat input, action bar).
 - **Mode:** light only (so far).
 
+**Corrections from the shipped app package** (see `robinhood-app-teardown.md`, 2026-10-20):
+positive green is `#00C805` [A], not `#0FE110`; both Capsule Sans and Robinhood Phonic ship [A].
+
 **Corrections to check before Phase 2:**
 
 1. **Typeface.** ADR-0003 names Capsule Sans (2020). The 2024 identity introduced Robinhood Phonic.
    Confirm what the current app renders; the substitute should approximate the right face.
-2. **"Brand" color.** We stored `#EF3805` as `bg/brand`. The app's accent likely follows market
+2. **"Brand" color.** *(Partly resolved 2026-10-20: renamed `bg/accent` in Figma; `bg/brand` is now
+   Robin Neon. See `figma.md`.)* We stored `#EF3805` as `bg/brand`. The app's accent likely follows market
    direction (green up, red down) [I — verify], so red may have been the *day's* color, not the brand.
    If so, the accent is a **semantic, state-driven token** (`accent = market direction`), which is
    itself a behavioral pattern, and Robin Neon is the brand accent outside price contexts.
