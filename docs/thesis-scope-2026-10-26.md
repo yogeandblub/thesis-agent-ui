@@ -32,7 +32,7 @@ built for the mature base.
 
 ## 3. Research question
 
-**Primary (proposed, replaces the Sep 22 locked RQ):**
+**Primary (locked 2026-11-03, replaces the Sep 22 RQ):**
 
 > How can an established fintech design system be extended into a sub-brand that is recognizably
 > Robinhood, yet distinct enough to carry a new kind of product — an AI agent that trades on the
