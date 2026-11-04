@@ -93,18 +93,30 @@ Defined by appetite for automation and trading experience, not age. Robinhood's 
 
 - **Agent oversight** moves from the whole thesis to the sub-brand's product substance (sub-question 4).
 - **The reconstructed Robinhood system** moves from "scope drift" to foundation: the parent you derive from.
-- **Optional now, pending the program director:** the full coded React library, live paper-trading
-  runtime, and travel and email reuse. The code done so far (schema, policy) still supports the
-  agent screens.
+- **The coded system** stays, but only as the engine of the end prototype, running on Alpaca paper
+  trading (decided 2026-11-03, see §8). Travel and email reuse are out unless time allows.
 - **Unchanged:** the agent product as subject, personas, Little John as working name, the
   constructive stance, "not affiliated with Robinhood".
 
-## 8. Open decisions
+## 8. Decisions
 
-1. Accept the new primary research question?
-2. Brand architecture: **sub-brand** ("Robinhood Agents", like Robinhood Legend) or **endorsed**
-   ("Little John, by Robinhood")? See `sub-brand-method.md` §2.
-3. How much of the coded system stays in scope?
+### Decided (2026-11-03)
+
+1. **Research question: accepted.** The primary question and four sub-questions in §3 are now the
+   locked research question, replacing the Sep 22 version.
+2. **Coded system: in scope only as the end prototype.** The behavioral system (schema, policy,
+   machines, components) is built to power the final demonstrable prototype, not as a standalone
+   library deliverable. The prototype runs on a market simulator: **Alpaca paper trading** (real
+   market data, fake money; paper-only credentials, per brief §11.4). For any usability sessions,
+   use scripted or replayed market events so every participant hits the same moments; live Alpaca
+   paper trading is for the demo. Travel and email reuse are out unless time allows.
+
+### Still open
+
+3. **Brand architecture:** **sub-brand** ("Robinhood Agents", like Robinhood Gold and Legend) or
+   **endorsed** ("Little John, by Robinhood")? To be settled by the precedent audit
+   (`precedent-audit.md`). Note: Bitstamp, acquired June 2025, is presented as "Bitstamp by
+   Robinhood", which looks like an endorsed precedent. Confirm in the audit.
 
 ## Document map
 
