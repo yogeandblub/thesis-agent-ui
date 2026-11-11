@@ -1,5 +1,13 @@
 # Screen inventory (lo-fi prep, Phase 1.5)
 
+> **Status (2026-11-10): historical.** This doc belongs to the earlier two-condition study
+> (system vs. baseline, one agent, oversight research question). That study is retired: the thesis
+> was rescoped to a sub-brand on 2026-10-26 (`thesis-scope-2026-10-26.md`), and the generated
+> **Test · System / Test · Baseline** Figma pages have been deleted. The Figma page once called
+> **Screen inventory** is now **Wireframes** (`0:1`). The frames there are still the best source
+> for the authority screens (limits, stop, recovery, setup with liability) that the new six-agent
+> sketches haven't covered yet. Reuse the patterns; don't treat the study design here as current.
+
 Every screen and state the eight brokerage scenarios need, in both study conditions, so they can
 be wireframed by hand before interview round 1 (brief §12.1). Generated from the scenarios in
 §11.1, the machines in §8, and the components in §10.
@@ -61,7 +69,7 @@ be wireframed by hand before interview round 1 (brief §12.1). Generated from th
 
 A catalogue ID can stand for a short flow, not a single screen. Robinhood splits setup into one
 decision per screen, so the system condition does too. Both conditions then differ in what they
-show, not in how much is on each screen. In Figma, each ID has its own row on the Screen inventory
+show, not in how much is on each screen. In Figma, each ID has its own row on the Wireframes (formerly Screen inventory)
 page, and the flow runs left to right.
 
 The frame-by-frame summary, with the reasoning for every screen, is in
@@ -222,7 +230,7 @@ Which P0 components each scenario calls out in its steps. (Screens like H1 alway
 
 ## 4. Figma frames to scaffold
 
-One empty frame per row, on the **Screen inventory** page. Frames are named
+One empty frame per row, on the **Wireframes** page (formerly Screen inventory). Frames are named
 `<scenario>.<step> <screen> — <condition>` so names stay sortable and match this document. Example:
 `1.4 A1 Approval request — system`, `1.4 BA1 Approval prompt — baseline`.
 

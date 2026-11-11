@@ -1,5 +1,13 @@
 # Prototype coverage
 
+> **Status (2026-11-10): historical.** This doc belongs to the earlier two-condition study
+> (system vs. baseline, one agent, oversight research question). That study is retired: the thesis
+> was rescoped to a sub-brand on 2026-10-26 (`thesis-scope-2026-10-26.md`), and the generated
+> **Test · System / Test · Baseline** Figma pages have been deleted. The Figma page once called
+> **Screen inventory** is now **Wireframes** (`0:1`). The frames there are still the best source
+> for the authority screens (limits, stop, recovery, setup with liability) that the new six-agent
+> sketches haven't covered yet. Reuse the patterns; don't treat the study design here as current.
+
 The ledger for "every element that looks tappable goes somewhere". One table per Catalogue row
 on the Wireframes page. Kept by the wireframer agent; each run updates only the rows it touched.
 

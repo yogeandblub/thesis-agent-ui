@@ -1,6 +1,9 @@
 # Sub-brand concept
 
-Status: **draft for owner decision** (2026-10-19). Comes before any interface work. Builds on
+Status: **draft for owner decision** (2026-10-19). *Update 2026-11-10:* the precedent audit points
+to the sub-brand form ("Robinhood Agents"), which all current screens use; §1's endorsed
+recommendation is the open alternative (scope doc §8.3). §4's "two dialects" became one parent voice
+with two tones (`sub-brand-method.md` §3). Comes before any interface work. Builds on
 `robinhood-system.md` and `thesis-positioning.md`.
 
 ---
@@ -176,11 +179,13 @@ Recommendation: **Little John, by Robinhood.**
    reuse at the visual layer. Now the same behavioral components render under **two brands**: the
    Robinhood theme (baseline, parent) and the sub-brand theme. Then travel and email. Token
    architecture: neutral core → parent theme → sub-brand theme.
-2. **Persona = mode, not new components.** Apprentice and Operator are two configurations of the
-   same mandate: different default autonomy, different explanation density, different onboarding
-   path. If a persona needs a new component, that's a finding.
-3. **Earned autonomy is a machine.** Autonomy expanding as trust is shown belongs in
-   `mandateMachine`, not in the UI.
+2. **Persona = starting preset, not a mode** *(revised 2026-11-10)*. Apprentice and Operator set
+   the starting autonomy of each scope at setup. After that, autonomy lives per scope (agent × asset
+   class × action × size), because one person can be an Operator in stocks and an Apprentice in
+   options. Users never see a persona label. Details: `brand-and-system-guidelines.md` §7.
+3. **Earned autonomy is a machine, and it asks.** Per-scope trust, learned from habits, belongs in
+   `mandateMachine`, not in the UI. The machine may *offer* more room but never take it. It tightens
+   on its own when the user starts declining.
 4. **The look is behavioral tokens.** Loosen and tighten, motion, uncertainty texture: these are
    `behavior/*` tokens (§9.5), not decoration.
 
@@ -190,7 +195,8 @@ Recommendation: **Little John, by Robinhood.**
    participants react to design, not brand. If the system condition is sub-branded, that breaks.
    **Proposal:** test behavior in one shared theme (as planned). Test the sub-brand separately, as a
    concept and desirability study with each persona.
-2. **Mentoring edges into advice.** An agent that "guides" the Apprentice looks like an investment
+2. **Mentoring edges into advice.** *(Decided 2026-11-10: the agent may propose trades as its own
+   read of the user's strategy, with risk disclosed, never as Robinhood's advice. See scope doc §8.4.)* An agent that "guides" the Apprentice looks like an investment
    recommendation. Robinhood explicitly says it doesn't "recommend" agents' trades. The
    Apprentice mode needs a clear line between explaining and recommending. Flag it; don't solve it
    with copy alone.

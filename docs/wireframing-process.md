@@ -1,5 +1,13 @@
 # Wireframing process
 
+> **Status (2026-11-10): historical.** This doc belongs to the earlier two-condition study
+> (system vs. baseline, one agent, oversight research question). That study is retired: the thesis
+> was rescoped to a sub-brand on 2026-10-26 (`thesis-scope-2026-10-26.md`), and the generated
+> **Test · System / Test · Baseline** Figma pages have been deleted. The Figma page once called
+> **Screen inventory** is now **Wireframes** (`0:1`). The frames there are still the best source
+> for the authority screens (limits, stop, recovery, setup with liability) that the new six-agent
+> sketches haven't covered yet. Reuse the patterns; don't treat the study design here as current.
+
 How the lo-fi wireframes in the Figma **Catalogue** were planned and built (2026-10-08), so the
 same method can be reused for the scenario sections, for travel and email, or for a new round. The
 screen-by-screen result is in [`wireframes.md`](wireframes.md).
@@ -57,7 +65,7 @@ For each row (or batch of rows):
 
 ## 3. Page layout conventions
 
-All positions are relative to the **Catalogue** section (node `4:6`) on the Screen inventory page
+All positions are relative to the **Catalogue** section (node `4:6`) on the Wireframes page (formerly Screen inventory)
 (node `0:1`).
 
 | Thing                  | Convention                                                                                |
@@ -764,7 +772,7 @@ IDs as of 2026-10-08. Verify them before relying on them; names are stable too.
 
 | Node                                 | ID                                                                                    |
 | ------------------------------------ | ------------------------------------------------------------------------------------- |
-| Screen inventory page                | `0:1`                                                                                 |
+| Wireframes page (was Screen inventory) | `0:1`                                                                                 |
 | Catalogue section                    | `4:6`                                                                                 |
 | Row titles G1 … S2                   | `26:2` … `26:13` (in catalogue order: G1, G2, H1, H2, A1, A2, N1, D1, I1, R1, S1, S2) |
 | Row titles BG1 … BR1                 | `26:14` … `26:18`                                                                     |

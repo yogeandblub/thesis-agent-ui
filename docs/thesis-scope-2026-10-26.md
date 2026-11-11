@@ -32,7 +32,7 @@ built for the mature base.
 
 ## 3. Research question
 
-**Primary (locked 2026-11-03, replaces the Sep 22 RQ):**
+**Primary (proposed, replaces the Sep 22 locked RQ):**
 
 > How can an established fintech design system be extended into a sub-brand that is recognizably
 > Robinhood, yet distinct enough to carry a new kind of product — an AI agent that trades on the
@@ -93,8 +93,9 @@ Defined by appetite for automation and trading experience, not age. Robinhood's 
 
 - **Agent oversight** moves from the whole thesis to the sub-brand's product substance (sub-question 4).
 - **The reconstructed Robinhood system** moves from "scope drift" to foundation: the parent you derive from.
-- **The coded system** stays, but only as the engine of the end prototype, running on Alpaca paper
-  trading (decided 2026-11-03, see §8). Travel and email reuse are out unless time allows.
+- **Optional now, pending the program director:** the full coded React library, live paper-trading
+  runtime, and travel and email reuse. The code done so far (schema, policy) still supports the
+  agent screens.
 - **Unchanged:** the agent product as subject, personas, Little John as working name, the
   constructive stance, "not affiliated with Robinhood".
 
@@ -111,12 +112,26 @@ Defined by appetite for automation and trading experience, not age. Robinhood's 
    use scripted or replayed market events so every participant hits the same moments; live Alpaca
    paper trading is for the demo. Travel and email reuse are out unless time allows.
 
+### Decided (2026-11-10)
+
+4. **The advice line.** The agent may propose specific trades as its own read of the user's
+   strategy, always with risk disclosed. It never presents a trade as Robinhood's advice. This
+   matches Robinhood's Agents page ("does not … recommend … these AI agents"; "you assume all
+   risk") and the owner's conversation study. Rationale: `thesis-notes.md`, 2026-11-10.
+5. **Autonomy is per scope.** Personas are setup presets only. See `brand-and-system-guidelines.md` §7.
+
 ### Still open
 
 3. **Brand architecture:** **sub-brand** ("Robinhood Agents", like Robinhood Gold and Legend) or
    **endorsed** ("Little John, by Robinhood")? To be settled by the precedent audit
    (`precedent-audit.md`). Note: Bitstamp, acquired June 2025, is presented as "Bitstamp by
    Robinhood", which looks like an endorsed precedent. Confirm in the audit.
+
+   **Working choice (as of 2026-11-10, not yet signed off):** every screen built since the audit
+   uses **"Robinhood Agents"**, the sub-brand form. The audit found Robinhood names everything it
+   builds "Robinhood + noun" and uses "X by Y" only for outside brands (Bitstamp, partner Agent
+   Apps). Little John stays the working name for the endorsed alternative. Write the decision
+   and its argument into `precedent-audit.md` ("Robinhood's own rules for divergence") to close this.
 
 ## Document map
 
@@ -125,7 +140,10 @@ Defined by appetite for automation and trading experience, not age. Robinhood's 
 | `thesis-scope-2026-10-26.md`          | **Current scope** (this file)                |
 | `sub-brand-method.md`                 | **Current**: why and how to build the sub-brand |
 | `robinhood-system.md`, `robinhood-design-system.md`, `robinhood-app-teardown.md` | Current: the parent system |
-| `sub-brand-concept.md`, `brand-and-system-guidelines.md` | Draft, to revise against the method |
+| `sub-brand-concept.md`, `brand-and-system-guidelines.md` | Draft, to revise against the method (voice → tone revised 2026-11-10) |
+| `precedent-audit.md`                  | Current: public research done, owner's rules still to write |
+| `usertesting-build-sheet.md`, `pilot-plan.md`, `prototype-testing.md` (Round 0b) | **Current**: the two UserTesting studies |
+| `screen-inventory.md`, `wireframes.md`, `wireframing-process.md`, `prototype-coverage.md` | Historical: the retired system-vs-baseline study; reuse its authority-screen patterns |
 | `thesis-positioning.md`, `realignment-2026-10-19.md` | Superseded where they conflict; kept for history |
 | `thesis-2026.md`                      | Build brief; needs an amendment once §8 is decided |
 

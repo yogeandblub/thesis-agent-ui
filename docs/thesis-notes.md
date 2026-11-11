@@ -5,6 +5,43 @@ matters.
 
 ---
 
+## 2026-11-10 · Conversation study · one user, two weeks with a trading agent
+
+Source: `agent-conversation-study.md`. **n = 1, a ~$25 stake, and the user is the designer**, so
+these are strong design hypotheses, not validated findings. Each one changed a sketch on the Figma
+page Sketches · Agents home.
+
+**1. Trust is scoped by account and by direction, not by person.** The user delegated freely in the
+agent account but wanted only advice and alerts in the main account. Unattended routines got
+sell-only permission. This supports per-scope autonomy (section 9) and adds two scope dimensions
+the model lacked: *account* and *buy vs. sell*.
+
+**2. Approving a rule isn't expecting what it does.** A 30% trailing stop the user had approved
+fired on a spike-and-fade and read as "why did you execute a sell?", even though it made money.
+The next message shut down all automation. Implication: show a worked example when a rule is
+approved, and give a heads-up before it fires (7h). Also a one-tap "pause everything" (7i).
+
+**3. The mental model of an always-on watcher never landed.** "Are you watching?" came up 3+ times.
+Broker orders, scheduled checks and the chat agent run differently, and the user couldn't tell
+them apart. The dock's main job is to answer this (7i).
+
+**4. Short replies are consent.** "Do both steps", "Try option 2" approved real trades. Choices
+must be self-contained, and run-on conditions must be read back as a table before placing (8j).
+
+**5. Users reason in stock moves, not option terms.** The user restated contracts as price
+targets and misread breakeven as a target. Lead with "AAPL needs to be above $X by date", contract
+terms second, and invite a restatement ("check my understanding") rather than a glossary (9a).
+
+**6. Trust grew with explanation, not with results.** Approvals came quickly after a plain-language
+why, and admitted errors (a reused order ID, advice on a closed position, wrong analyst data)
+didn't end the relationship. This feeds the offer trigger rule and the voice rules.
+
+**7. The advice line, decided.** The study's agent recommended a ticker when asked ("find me a
+ticker"). Robinhood's Agents page describes agents that "automate investment decisions" while
+stating Robinhood "does not … recommend … these AI agents" and "you assume all risk". Decision:
+the agent may propose specific trades as **its own read of the user's strategy**, always with risk
+disclosed. It never presents a trade as Robinhood's advice.
+
 ## 2026-10-19 · Prototype coverage audit · Figma Catalogue
 
 **18. Several agents on one screen multiply the states a static prototype has to draw.**

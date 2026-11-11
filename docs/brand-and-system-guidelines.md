@@ -46,6 +46,11 @@ close the gap between what users *believe* they handed over and what they *actua
 
 ### Brand architecture
 
+> **Open (2026-11-10):** this section was written for the endorsed form. All screens built since
+> the precedent audit use the sub-brand form, **Robinhood Agents**, which follows Robinhood's own
+> naming pattern. See `thesis-scope-2026-10-26.md` §8.3. "Little John" below reads as the
+> working name for whichever form is chosen.
+
 **Little John, by Robinhood.** An endorsed sub-brand.
 
 - **From Robinhood:** trust, regulation, accounts, money. *Safety Always.*
@@ -76,6 +81,11 @@ Cautious investors belong to the parent brand.
 
 ## 4. Voice and tone
 
+**Revised 2026-11-10 (per `sub-brand-method.md` §3):** the sub-brand keeps **Robinhood's voice**
+(plain, short, second person, calm about risk). What changes is **tone**: shorter and more
+peer-to-peer with the Operator, more patient and explanatory with the Apprentice. The principles
+below are rules for applying the parent voice to agent moments, not a separate voice.
+
 ### Voice principles
 
 1. **Say what it can do, before what it did.** Authority comes first, activity second.
@@ -83,8 +93,19 @@ Cautious investors belong to the parent brand.
 3. **Name who decided.** "Your rule", "Robinhood's rule", "New York's rule".
 4. **The agent speaks as itself, briefly.** "I'll hold this until you say go." Never chatty.
 5. **Say what stopping does, every time.** "Stopped. The 2 trades already made stay in your account."
+6. **Explain before acting on a status report.** "I saw…" and "I see…" are questions, not
+   instructions. Explain what the user is seeing, and act only if they ask.
+7. **Missing isn't zero.** Say "unavailable", never "none", when data didn't load.
+8. **Admit mistakes specifically and fast.** "I gave you a plan for a position that already sold.
+   Here's the current one." No hedging.
+9. **Meet recovery bets and mismatched bets with calm math, not a lecture.** Show the payoff, then
+   let the user decide.
+10. **Lead with the stock move, then the contract.** "AAPL needs to be above $274.10 by Jan 15"
+    comes before strikes and premiums.
 
-### Two dialects
+### Two tones (same voice)
+
+Persona tone follows the scope's level (see §7, "Personas are starting presets"): patient where the user is new, terse where they're experienced. It's never a different writer.
 
 | Moment            | To the Apprentice (mentor)                                        | To the Operator (sidekick)                         |
 | ----------------- | ----------------------------------------------------------------- | -------------------------------------------------- |
@@ -109,7 +130,7 @@ As stakes rise, the tone gets shorter, plainer and slower. It never gets louder.
 | limits, rules, authority  | "leash" in the product                      | *Leash* is the brand idea, not UI copy         |
 | always-on, hands-off      | high-frequency                              | HFT means institutional, microsecond trading  |
 | your agent, I             | the AI, the bot                             | It's a relationship, with a clear owner       |
-| explain, show why         | recommend, you should                        | We explain; we don't give investment advice   |
+| "my read of your strategy", show why | "Robinhood recommends", "you should", certainty | The agent may propose specific trades as its own read, with risk disclosed. It's never Robinhood's advice (decided 2026-11-10, `thesis-notes.md`) |
 | stop, pause               | "set it and forget it"                      | Forgetting is the failure mode                 |
 | —                         | "get rich", urgency, FOMO, exclamation marks | Daring, not reckless                           |
 
@@ -210,10 +231,59 @@ Changing theme never changes component code. If it does, that's a finding.
 - **Behavioral patterns:** the sentences (`MandateEditor`, `ApprovalRequest`, `BoundaryAlert`,
   `InterventionControls`, `RecoveryState`…).
 
-### Personas are modes, not components
+### Personas are starting presets; autonomy is per scope
 
-`mandate.mode: apprentice | operator` changes default autonomy, explanation depth and onboarding
-path. Same components.
+*Revised 2026-11-10. Replaces "Personas are modes, not components". Figma: Sketches · Agents home,
+section "9 · Autonomy is per scope" (`547:315`).*
+
+**Why not a global mode.** Experience isn't one number. Someone can be an Operator in stocks and an
+Apprentice in options in the same session. A single `mode` would over-explain what the user
+knows, or under-protect what they don't. And users would never recognize themselves in a label like
+"Apprentice".
+
+**The model.**
+
+1. **Autonomy lives on a scope:** agent × **account** × asset class × action (**buy vs. sell**) ×
+   size (for example "Dividend agent · agent account · stock buys · under $2,000"). Account and
+   direction were added from the conversation study: users delegate per account ("this is the
+   agentic account"), and sell-only routines are the most natural first grant. Each scope has a level: *asks + explains*, *asks*, or *acts alone
+   under a line*.
+2. **The persona is a setup preset, nothing more.** At setup the user picks "I'm new to this" or "I
+   have a method". That sets each scope's *starting* level. It's never shown back as a label. The
+   user can change any scope at any time in the agent's Rules tab, which lists scopes in plain words
+   ("Acts on its own: … / Asks you first: …").
+3. **The agent learns from habits but only *offers* more room** (9c). It names the evidence ("12 of
+   12 this month"), keeps the scope narrow, says what would still ask, and can be undone in one tap.
+   Every action it then takes alone is reported.
+4. **Trust moves both ways, asymmetrically** (9d). When the user starts declining in a scope, the
+   agent tightens *at once* and says so, with Undo. **Tightening needs no consent; loosening
+   always does.**
+5. **Some scopes are never offered:** leverage and options, irreversible actions, sells at a loss,
+   anything near a hard limit, anything the user marked "always ask" (9a).
+6. **Same components in every scope.** The rule chip is reassurance in one scope ("Within your
+   rules") and a limit meter in another ("$2,620 / $2,000"). If a scope needs a new component,
+   that's a finding.
+
+**Show what a rule will do before it fires.** A rule the user approved can still feel like the
+agent going rogue when it acts (conversation study, MARA). So: show a worked example at the
+moment of approval ("on a spike-and-fade day this sells around $0.29"), give a heads-up in the
+dock before it fires (Figma 7h), and keep **Pause everything** one tap away (7i).
+
+**Watch out for approval fatigue.** Fast, frequent approvals can mean trust, or that the user
+stopped reading. The offer rule must not reward rubber-stamping.
+
+**Offer trigger rule (owner to write):**
+
+> TODO (owner): When may the agent make an offer? Decide:
+> - how many approvals, over what window
+> - what else must be true (decline/edit rate, time spent on review, opened "why"?)
+> - how large the first line can be (a fraction of the typical approved size?)
+> - how long after a declined offer before asking again
+> - which scopes are excluded beyond the list above
+>
+> Evidence from the conversation study to weigh: trust grew with *explanation*, not results, so
+> an approval that followed an opened "why" may count for more than a fast one. And the main
+> account was off-limits to delegation, so treat account as a hard exclusion by default.
 
 ## 8. Glossary
 

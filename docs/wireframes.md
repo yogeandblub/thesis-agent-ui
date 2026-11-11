@@ -1,5 +1,13 @@
 # Lo-fi wireframes: screen summary
 
+> **Status (2026-11-10): historical.** This doc belongs to the earlier two-condition study
+> (system vs. baseline, one agent, oversight research question). That study is retired: the thesis
+> was rescoped to a sub-brand on 2026-10-26 (`thesis-scope-2026-10-26.md`), and the generated
+> **Test · System / Test · Baseline** Figma pages have been deleted. The Figma page once called
+> **Screen inventory** is now **Wireframes** (`0:1`). The frames there are still the best source
+> for the authority screens (limits, stop, recovery, setup with liability) that the new six-agent
+> sketches haven't covered yet. Reuse the patterns; don't treat the study design here as current.
+
 Every screen in the **Catalogue** section of the Figma file's Wireframes page, what it shows,
 and why it was built that way. Built 2026-10-08 in grayscale lo-fi, for interview round 1 and for
 choosing a direction. The process and conventions are in
@@ -27,9 +35,8 @@ choosing a direction. The process and conventions are in
 
 ### Prototype start points
 
-These are the per-row demo start points on the Wireframes page. For participant testing, use the
-generated **Test · System** and **Test · Baseline** pages instead; see
-[`prototype-testing.md`](prototype-testing.md).
+These are the per-row demo start points on the Wireframes page. (The generated Test · System and
+Test · Baseline pages that were used for participant testing have been deleted.)
 
 | Start point                 | First frame                                   |
 | --------------------------- | --------------------------------------------- |
