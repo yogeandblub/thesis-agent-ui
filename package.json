@@ -1,5 +1,5 @@
 {
-  "name": "agent-ui",
+  "name": "thesis-agent-ui",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.9.1",
@@ -7,8 +7,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "pnpm --filter @agent-ui/storybook dev",
-    "build-storybook": "pnpm --filter @agent-ui/storybook build",
+    "dev": "pnpm --filter @thesis-agent-ui/storybook dev",
+    "build-storybook": "pnpm --filter @thesis-agent-ui/storybook build",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "pnpm -r --parallel typecheck",
@@ -18,14 +18,14 @@
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
-    "@agent-ui/figma-sync": "workspace:*",
-    "@agent-ui/machines": "workspace:*",
-    "@agent-ui/policy": "workspace:*",
-    "@agent-ui/react": "workspace:*",
-    "@agent-ui/runtime-live": "workspace:*",
-    "@agent-ui/runtime-mock": "workspace:*",
-    "@agent-ui/schema": "workspace:*",
-    "@agent-ui/tokens": "workspace:*",
+    "@thesis-agent-ui/figma-sync": "workspace:*",
+    "@thesis-agent-ui/machines": "workspace:*",
+    "@thesis-agent-ui/policy": "workspace:*",
+    "@thesis-agent-ui/react": "workspace:*",
+    "@thesis-agent-ui/runtime-live": "workspace:*",
+    "@thesis-agent-ui/runtime-mock": "workspace:*",
+    "@thesis-agent-ui/schema": "workspace:*",
+    "@thesis-agent-ui/tokens": "workspace:*",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.4",
     "eslint": "^10.12.0",

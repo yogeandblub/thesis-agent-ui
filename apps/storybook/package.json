@@ -1,5 +1,5 @@
 {
-  "name": "@agent-ui/storybook",
+  "name": "@thesis-agent-ui/storybook",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -10,10 +10,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@agent-ui/machines": "workspace:*",
-    "@agent-ui/react": "workspace:*",
-    "@agent-ui/runtime-mock": "workspace:*",
-    "@agent-ui/tokens": "workspace:*",
+    "@thesis-agent-ui/machines": "workspace:*",
+    "@thesis-agent-ui/react": "workspace:*",
+    "@thesis-agent-ui/runtime-mock": "workspace:*",
+    "@thesis-agent-ui/tokens": "workspace:*",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

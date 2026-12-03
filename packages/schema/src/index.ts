@@ -1,6 +1,6 @@
-// @agent-ui/schema — the contract.
+// @thesis-agent-ui/schema — the contract.
 // Facts (events, mandates, actions) plus the computed policy verdict shape, kept in separate files.
-export const PACKAGE_NAME = '@agent-ui/schema';
+export const PACKAGE_NAME = '@thesis-agent-ui/schema';
 
 export * from './primitives.ts';
 export * from './mandate.ts';

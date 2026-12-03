@@ -1,5 +1,5 @@
-import type { Limit } from '@agent-ui/schema';
-import { brokerage } from '@agent-ui/schema/fixtures';
+import type { Limit } from '@thesis-agent-ui/schema';
+import { brokerage } from '@thesis-agent-ui/schema/fixtures';
 import { describe, expect, it } from 'vitest';
 import { assessLimit } from './limits.ts';
 

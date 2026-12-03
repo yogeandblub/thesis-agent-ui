@@ -1,5 +1,5 @@
 {
-  "name": "@agent-ui/machines",
+  "name": "@thesis-agent-ui/machines",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,6 +11,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@agent-ui/schema": "workspace:*"
+    "@thesis-agent-ui/schema": "workspace:*"
   }
 }

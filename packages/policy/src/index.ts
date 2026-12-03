@@ -1,5 +1,5 @@
-// @agent-ui/policy — pure functions: action × mandate → PolicyVerdict.
-export const PACKAGE_NAME = '@agent-ui/policy';
+// @thesis-agent-ui/policy — pure functions: action × mandate → PolicyVerdict.
+export const PACKAGE_NAME = '@thesis-agent-ui/policy';
 
 export { evaluate, type EvaluationContext } from './evaluate.ts';
 export { detectClaimMismatch } from './claim.ts';

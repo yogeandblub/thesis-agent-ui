@@ -1,5 +1,5 @@
 {
-  "name": "@agent-ui/react",
+  "name": "@thesis-agent-ui/react",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@agent-ui/schema": "workspace:*",
-    "@agent-ui/tokens": "workspace:*"
+    "@thesis-agent-ui/schema": "workspace:*",
+    "@thesis-agent-ui/tokens": "workspace:*"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

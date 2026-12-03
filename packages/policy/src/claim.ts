@@ -1,4 +1,4 @@
-import type { AgentClaim, PolicyVerdict } from '@agent-ui/schema';
+import type { AgentClaim, PolicyVerdict } from '@thesis-agent-ui/schema';
 
 /**
  * Does the agent's self-report disagree with policy? Brief §7: any disagreement counts,

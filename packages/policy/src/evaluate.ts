@@ -9,7 +9,7 @@ import type {
   PolicyVerdict,
   Rule,
   Violation,
-} from '@agent-ui/schema';
+} from '@thesis-agent-ui/schema';
 import { detectClaimMismatch } from './claim.ts';
 import { assessLimit } from './limits.ts';
 import { matchesPredicate } from './predicates.ts';

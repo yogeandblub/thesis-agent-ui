@@ -1,4 +1,4 @@
-import type { AgentAction, RiskLevel, RulePredicate } from '@agent-ui/schema';
+import type { AgentAction, RiskLevel, RulePredicate } from '@thesis-agent-ui/schema';
 
 const RISK_ORDER: readonly RiskLevel[] = ['none', 'low', 'medium', 'high', 'critical'];
 

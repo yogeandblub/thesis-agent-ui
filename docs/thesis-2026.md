@@ -129,14 +129,14 @@ Verify current stable versions at install time. Don't pin versions from memory.
 | Tests | Vitest + Testing Library + axe | Unit, interaction, a11y |
 | Lint/format | ESLint + Prettier | Standard |
 
-Package scope: `@agent-ui/*` (not published to npm, so naming collisions don't matter).
+Package scope: `@thesis-agent-ui/*` (not published to npm, so naming collisions don't matter).
 
 ---
 
 ## 5. Repo structure
 
 ```text
-agent-ui/
+thesis-agent-ui/
 ├── CLAUDE.md
 ├── README.md
 ├── package.json · pnpm-workspace.yaml · tsconfig.base.json

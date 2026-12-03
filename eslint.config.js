@@ -50,16 +50,16 @@ export default tseslint.config(
         {
           paths: [
             {
-              name: '@agent-ui/schema',
+              name: '@thesis-agent-ui/schema',
               allowTypeImports: true,
-              message: 'packages/react may only `import type` from @agent-ui/schema.',
+              message: 'packages/react may only `import type` from @thesis-agent-ui/schema.',
             },
           ],
           patterns: [
             {
-              group: ['@agent-ui/schema/*'],
+              group: ['@thesis-agent-ui/schema/*'],
               allowTypeImports: true,
-              message: 'packages/react may only `import type` from @agent-ui/schema.',
+              message: 'packages/react may only `import type` from @thesis-agent-ui/schema.',
             },
           ],
         },

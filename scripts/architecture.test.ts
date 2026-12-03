@@ -44,17 +44,17 @@ function readInternalDeps(dir: string): { name: string; deps: string[] } {
   };
   const all = { ...pkg.dependencies, ...pkg.devDependencies };
   const deps = Object.keys(all)
-    .filter((d) => d.startsWith('@agent-ui/'))
-    .map((d) => d.replace('@agent-ui/', ''));
-  return { name: pkg.name.replace('@agent-ui/', ''), deps };
+    .filter((d) => d.startsWith('@thesis-agent-ui/'))
+    .map((d) => d.replace('@thesis-agent-ui/', ''));
+  return { name: pkg.name.replace('@thesis-agent-ui/', ''), deps };
 }
 
 const packages = readdirSync(join(ROOT, 'packages')).map((d) => readInternalDeps(`packages/${d}`));
 
 describe('workspace wiring', () => {
-  it.each(packages.map((p) => p.name))('@agent-ui/%s resolves and exports', async (name) => {
-    const mod = (await import(`@agent-ui/${name}`)) as { PACKAGE_NAME: string };
-    expect(mod.PACKAGE_NAME).toBe(`@agent-ui/${name}`);
+  it.each(packages.map((p) => p.name))('@thesis-agent-ui/%s resolves and exports', async (name) => {
+    const mod = (await import(`@thesis-agent-ui/${name}`)) as { PACKAGE_NAME: string };
+    expect(mod.PACKAGE_NAME).toBe(`@thesis-agent-ui/${name}`);
   });
 });
 

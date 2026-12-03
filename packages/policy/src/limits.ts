@@ -1,4 +1,4 @@
-import type { AgentAction, Limit, LimitImpact, LimitUsage } from '@agent-ui/schema';
+import type { AgentAction, Limit, LimitImpact, LimitUsage } from '@thesis-agent-ui/schema';
 import { matchesPredicate } from './predicates.ts';
 
 export type LimitAssessment =

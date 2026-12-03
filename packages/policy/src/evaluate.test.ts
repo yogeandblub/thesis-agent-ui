@@ -1,5 +1,5 @@
-import type { Mandate } from '@agent-ui/schema';
-import { brokerage } from '@agent-ui/schema/fixtures';
+import type { Mandate } from '@thesis-agent-ui/schema';
+import { brokerage } from '@thesis-agent-ui/schema/fixtures';
 import { describe, expect, it } from 'vitest';
 import { evaluate, type EvaluationContext } from './evaluate.ts';
 

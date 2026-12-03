@@ -166,28 +166,28 @@ importers:
 
   .:
     devDependencies:
-      '@agent-ui/figma-sync':
+      '@thesis-agent-ui/figma-sync':
         specifier: workspace:*
         version: link:packages/figma-sync
-      '@agent-ui/machines':
+      '@thesis-agent-ui/machines':
         specifier: workspace:*
         version: link:packages/machines
-      '@agent-ui/policy':
+      '@thesis-agent-ui/policy':
         specifier: workspace:*
         version: link:packages/policy
-      '@agent-ui/react':
+      '@thesis-agent-ui/react':
         specifier: workspace:*
         version: link:packages/react
-      '@agent-ui/runtime-live':
+      '@thesis-agent-ui/runtime-live':
         specifier: workspace:*
         version: link:packages/runtime-live
-      '@agent-ui/runtime-mock':
+      '@thesis-agent-ui/runtime-mock':
         specifier: workspace:*
         version: link:packages/runtime-mock
-      '@agent-ui/schema':
+      '@thesis-agent-ui/schema':
         specifier: workspace:*
         version: link:packages/schema
-      '@agent-ui/tokens':
+      '@thesis-agent-ui/tokens':
         specifier: workspace:*
         version: link:packages/tokens
       '@eslint/js':
@@ -229,16 +229,16 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@agent-ui/machines':
+      '@thesis-agent-ui/machines':
         specifier: workspace:*
         version: link:../../packages/machines
-      '@agent-ui/react':
+      '@thesis-agent-ui/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@agent-ui/runtime-mock':
+      '@thesis-agent-ui/runtime-mock':
         specifier: workspace:*
         version: link:../../packages/runtime-mock
-      '@agent-ui/tokens':
+      '@thesis-agent-ui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       react:
@@ -275,31 +275,31 @@ importers:
 
   packages/figma-sync:
     dependencies:
-      '@agent-ui/machines':
+      '@thesis-agent-ui/machines':
         specifier: workspace:*
         version: link:../machines
-      '@agent-ui/tokens':
+      '@thesis-agent-ui/tokens':
         specifier: workspace:*
         version: link:../tokens
 
   packages/machines:
     dependencies:
-      '@agent-ui/schema':
+      '@thesis-agent-ui/schema':
         specifier: workspace:*
         version: link:../schema
 
   packages/policy:
     dependencies:
-      '@agent-ui/schema':
+      '@thesis-agent-ui/schema':
         specifier: workspace:*
         version: link:../schema
 
   packages/react:
     dependencies:
-      '@agent-ui/schema':
+      '@thesis-agent-ui/schema':
         specifier: workspace:*
         version: link:../schema
-      '@agent-ui/tokens':
+      '@thesis-agent-ui/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -330,16 +330,16 @@ importers:
 
   packages/runtime-live:
     dependencies:
-      '@agent-ui/policy':
+      '@thesis-agent-ui/policy':
         specifier: workspace:*
         version: link:../policy
-      '@agent-ui/schema':
+      '@thesis-agent-ui/schema':
         specifier: workspace:*
         version: link:../schema
 
   packages/runtime-mock:
     dependencies:
-      '@agent-ui/schema':
+      '@thesis-agent-ui/schema':
         specifier: workspace:*
         version: link:../schema
 

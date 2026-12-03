@@ -1,4 +1,4 @@
-import { brokerage } from '@agent-ui/schema/fixtures';
+import { brokerage } from '@thesis-agent-ui/schema/fixtures';
 import { describe, expect, it } from 'vitest';
 import { globMatches, matchesPredicate } from './predicates.ts';
 
