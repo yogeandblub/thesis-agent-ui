@@ -193,7 +193,7 @@ For each of Design 1–5 again, randomised *if available*:
 | 1 | C · Aura |
 | 2 | Parent (Robinhood light) |
 | 3 | A · Sky |
-| 4 | D · Sky × Neon |
+| 4 | D · Frosted-Blue |
 | 5 | B · Electric |
 
 ---

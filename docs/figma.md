@@ -11,7 +11,7 @@ Connected to Claude Code through the Figma MCP server (signed in 2026-10-06).
 | Cover            | Title and page index                                                                                                                                                                                 |
 | Wireframes       | Formerly "Screen inventory". The Catalogue (`4:6`): 60 grayscale frames from the retired system-vs-baseline study (setup G1a/G1b, review with liability, home states, approvals, limit alerts, stop, recovery, two agents, background rules, baseline). Historical, but the reference for the authority screens |
 | Precedent audit  | 20 slides at 1920×1080 (`403:2`): how Robinhood differentiates Gold, Legend, Banking, Cortex, Agents; slide 19 holds hypotheses H1–H5 |
-| Foundations · Agents | Sub-brand color options A–E, wireframe look, the Round 0 colour stimuli (`439:465`), and the tab bar components `Agents Tab Bar - 4` and `- 3` (`485:1383`) |
+| Foundations · Agents | Sub-brand color options A–E, wireframe look, the Round 0 colour stimuli (`439:465`), and the tab bar components `Agents Tab Bar - 4` and `- 3` (`485:1383`). `Agent timeline cards` (`933:4488`): Type = Agent buy, Agent sell, Agent news, Approval needed (`electric/600` stroke, Decline/Review pills from `Agent Approval`), Blocked (`Icon/x-circle` in `text/negative`, Edit limit link) and Standing rule (`Icon/bolt` in `electric/600`, PricePill, Edit rule link); last three added 2026-11-30 from `schema` events `approval.requested`, `policy.verdict` and `standing.acted` |
 | Foundations      | Color swatches, type specimens, spacing, radius, elevation — all bound to variables                                                                                                                  |
 | Icons            | 51 icon components, 24px, color bound to `color/icon/primary`; tab icons redrawn to match the app (filled, bold)                                                                                     |
 | Core             | Button (Accent, Black, Outline, Disabled, Text; Default, Loading), PricePill, Chip, RangeTab, RangeSelector, Divider, Checkbox, Radio, Spinner, Toggle, SegmentedControl, AddMarker               |
@@ -20,7 +20,8 @@ Connected to Claude Code through the Figma MCP server (signed in 2026-10-06).
 | Navigation       | StatusBar, AccountTab, AccountTabs, PortfolioHeader, TabBar, SearchBar, BottomActionBar, CategoryTab, UnderlineTab                                                                                   |
 | Cortex (AI chat) | ChatHeader, ChatBubble, ChatInput, SuggestionChip, FollowUpRow, ThinkingIndicator, SourcesChip, GlanceCard, Disclaimer                                                                               |
 | Layout · Mobile  | Screen recipe for Agents examples: spec (grid 4 col / 24 margin / 16 gutter, regions, rhythm, type, color rules), `Template · Agent screen`, `Example · Agent account`, and the `Agent/ApprovalCard` component. Layout guide styles: `Mobile/Columns`, `Mobile/Regions`, `Mobile/Baseline · 8 pt`, `Mobile/Agent screen · all guides` |
-| Sketches · Agents home | Lo-fi Agents home exploration, one Section per direction for wall review: Round 1 (7 directions, chips mark explored vs parked), 5 Feed first (5a–5d), 1 Roster (1a–1c), 7 Dock → live status layer (7a–7i; 7h armed heads-up before a rule fires, 7i what's running + Pause everything), 8 Chat, opened from a top-right button on the Agents home (8b–8j; 8a dropped; 8j reads run-on conditions back as a table before placing). Dropped frames are faded with a red "Not using" chip. 9 · Autonomy is per scope (`547:315`): one user, options scope (9a) vs dividend scope (9b), offer to act alone (9c), pull-back (9d), trust ledger with the owner's offer-rule placeholder. Blue `Label · …` layers name each module. Tab bars use `Agents Tab Bar - 3` |
+| Sketches · Agents home | Lo-fi Agents home exploration, one Section per direction for wall review, top to bottom: 10 · First tab · three directions (`628:376`; the first tab replaces the portfolio dashboard: 10a Timeline past/now/next, 10b Rules board, 10c Daily brief), 10 · round 2 · fewer words (`690:311`; visual-first: 10d Glance tiles, 10e Attention first + per-agent gain/loss bars, 10f Agent rings, 10g Social feed), 10 · combined (`698:363`; 10h = 10d hero + 10e moves spine + 10g posts), 11 · Four tabs side by side (`700:376`; Home with net hero and no pinned post, Agents from 8h, Chat from 8e, new Profile, plus the mid-fi Chat · new / conversation / memory; numbered markers 1–6 flag duplicates and a gap), 12 · Agents tab · the agents at play (`704:200`; flow left to right: 12a team list → 12a.1 approvals queue → 12a.2 new agent templates → 12a.3 new agent described in chat → 12b agent overview → 12b.1 Strategy tab → 12b.2 its own chat (change card + Undo) → 12c strategy builder → 12d history → 12e hand-offs), 13 · Agents tab · ways to show your team (`710:239`; 13a list cards, 13b Roster grid, 13c compact table, 13d focus carousel, 13e grouped by state, 13f team map; owner ruled out 13c, 13e and 13f on 2026-11-23: personality matters), 15 · Agents tab · less, but sharper (`721:793`; mid-fi in B · Electric built from Robinhood's brand words — less is more, focused palette, technical illustration, modular layout with depth: 15a bento, 15b wallet-style stack, 15c instrument (dark, one ring per agent), 15d editorial (serif headline), 15e agent page, plus a "Less, but sharper" system panel: four-role palette, serif/sans/mono type, the agent glyph (ticks = activity, arc = limit used, core = state), two depth levels). 16 · Agents tab · cleaned up (`724:406`; owner feedback 2026-11-23: no serif, no Claude-made illustrations — dashed `Illustration slot · <agent>` frames hold the owner's art; 16a bento, 16b stack, 16c slices (team as one sliced circle: slice = money managed, inner line = limit used, needs-you slice pulled out), 16d list, 16e agent page with the tab bar hidden and Pause + Chat on the bottom edge, plus the system panel). Section 14 (pixel-cat mascots) was dropped by the owner as too playful and moved to Sketches · Parked on 2026-11-23. Sections 5, 7, 8 and 9 moved to **Sketches · Parked** (`703:456`) on 2026-11-23. Blue `Label · …` layers name each module. Tab bars use `Agents Tab Bar - 3` |
+| Maze A · Bento / Maze B · Stack / Maze C · Slices | Round 1 Maze study, 2026-11-24, one page per test (`747:2`, `747:3`, `747:4`) because Maze imports one flow starting point per prototype. Frames sit directly on each page, not in sections (Maze didn't detect flow starting points inside sections). Each page: yellow Maze script card, X-01 Agents (start), X-05/05d tab after approve/decline, X-02 Momentum overview, X-03a/03b review sheet (from tab / from agent), X-04/09 after approve/decline, X-06 pause sheet, X-07 paused, X-08 Strategy; B adds B-01b (stack shuffle). Fully wired; 7 flow starting points. Plan: `prototype-testing.md` Round 1 |
 | UserTesting · Stimuli | Mid-fi test screens from real components, bound to Color tokens, Market mode Up. Study 1 · Layout: two prototype flows (Layout A Feed first, Layout B Roster), each home → Review order → Approved, plus shared Chat · new / conversation / memory; yellow script cards per path. Study 2 · Colour: `Design 1`–`Design 5` = Layout A in five light Color modes (key under each frame) |
 | Agents · Web     | Reference build of robinhood.com/us/en/agents (captured 2026-11-05): NavBar, SectionHeader, Button, DisclosureLink, AgentOrb, AgentMessage, PromptBubble, ToolLabel, ResponseTableCard, TradeApprovalCard (Glass/Solid × Stacked), FeatureCard, WatchlistCard/Row, AgentAppCard, LoopStatusPill, LoopLogEntry, BuildLoopCard. Bound to the `Agents Web` collection (21 colors, Dark mode). DM Sans and Newsreader stand in for Phonic and Nib Pro Display |
 | Overlays         | BottomSheet, Dialog, Toast, Tooltip, EmptyState                                                                                                                                                      |
@@ -81,10 +82,10 @@ corrections (tab icons, down pills now on `bg/negative`, Digest card, promo deck
 | Collection | Modes | Count | Notes                                                                                     |
 | ---------- | ----- | ----- | ----------------------------------------------------------------------------------------- |
 | Primitives | Value | 25    | Raw colors. Hidden from pickers (no scopes).                                              |
-| Color      | Light, A · Sky, B · Electric, C · Aura, D · Sky × Neon, E · RH Agents (dark) | 42    | Semantic colors pointing to primitives: `bg/*`, `text/*`, `border/*`, `icon/*`, `chart/*` |
+| Color      | Light (electric blue), Dark | 43    | Semantic colors pointing to primitives: `bg/*`, `text/*`, `border/*`, `icon/*`, `chart/*` |
 | Market     | Down, Up | 1  | `market/accent`: Down = `red/500`, Up = `green/500`. Drives `bg/accent` and `text/accent`  |
 | Dimension  | Value | 14    | `spacing/2xs`–`3xl` (2–40), `radius/sm`–`full` (7, 8, 12, 16, 999), `radius/sheet` 32     |
-| Typography | Value | 12    | `font/family/sans` (DM Sans), weights Regular / Medium / Bold, sizes 11–32                 |
+| Typography | Value | 12    | `font/family/sans` (Inter, was DM Sans until 2026-11-30), weights Regular / Medium / Bold, sizes 11–32                 |
 
 Every variable has scopes and WEB code syntax (`var(--color-bg-accent)` etc.).
 
@@ -104,12 +105,25 @@ selected tab `#ECECEC` · gold `#FFE2A5` · scrim black 60%.
   Medium); Headline 18/28 Bold; Input 18/28; Body 15/23.5, Caption 13/20.5 and Footnote 12/19 in
   Regular and Bold; Micro 11/17 Bold. Family, size and weight are bound to the typography variables.
 - **Effect (1):** Shadow/Floating (tab bar, search field, chat input, bottom action bar).
+- **Paint (9):** `Electric/50`, `100`, `400`, `600`, `800`, `n0`–`n3`. Each is bound to its `color/electric/*`
+  primitive, so the styles follow any value change. The primitives stay hidden from pickers, so these styles are
+  how to pick Electric directly. Added 2026-11-28.
+
+**Electric cleanup 2026-11-28.** Three loose cyans that clashed with Electric were deleted:
+`color/bg/skyblue(light)` `#5EE0FD`, `color/bg/electric-aqua` `#66E8FF` and `sky-surge` `#02B6DE`. They were
+hardcoded in every mode and had `ALL_SCOPES`. Their only uses were on Foundations · Agents: the stray icon tints in
+`Agents Tab Bar - 4` now use `bg/frosted-blue`, like the other variants, and two loose swatches now use
+`electric/400` and `electric/600`. The Sky, Neon-Sky and Aura palettes, modes A, C and D, and the chart blues were kept.
+
+**Modes cut to two, 2026-12-01.** Light took B · Electric's values (electric accents, electric neutrals). E · RH Agents (dark) was renamed Dark, keeping its navy surfaces; its accents moved to `electric/600` (fills, borders, selected controls) and `electric/400` (accent text, avatar text). Modes A · Sky, B · Electric, C · Aura and D · Frosted-Blue were removed. Their primitives (`color/sky/*`, `color/aura/*` incl. `aura/500`, and `color/neonsky/*` for Frosted-Blue, 28 in all) were deleted the same day. The chart sky (`color/viz/sky` → `color/chart/sky`) stays.
 
 ## Known gaps
 
-- **Typeface:** DM Sans substitutes for Capsule Sans (measured as the rendered face). Regular =
-  Book, Bold = Bold, Medium = Display Medium. Change `font/family/sans` to switch.
-- **Light mode only.** A dark-mode recording would be needed for a Dark mode.
+- **Typeface:** Inter substitutes for Capsule Sans (measured as the rendered face). It replaced DM Sans on
+  2026-11-30 across the variable and all 12 text styles. Regular = Book, Bold = Bold, Medium = Display
+  Medium. Change `font/family/sans` to switch. The Agents · Web reference build still uses DM Sans as its
+  stand-in for Phonic.
+- **Light and Dark only** (Color collection, since 2026-12-01).
 - **Brand assets are placeholders:** agent / provider logos, promo art, list emoji. Supply real ones.
 - **A few fixed values remain:** status bar padding, Gold Card chip vertical padding, the overlap
   of source favicons.

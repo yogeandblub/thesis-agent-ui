@@ -1,0 +1,154 @@
+[[AdvancedFormat]]
+
+[[Block:Intro]]
+
+[[Question:DB]]
+[[ID:intro]]
+Hi, I'm Chris, a UX/UI master's student at NYIT. I'm researching how people think about investing and about using AI to help with it. This survey takes about 5 minutes. There are no right or wrong answers, and you can skip any open-ended question.<br><br>If you agree to an interview at the end, your name and email are used only to contact you about it and are deleted when the research ends.
+
+[[Question:MC:SingleAnswer:Vertical]]
+[[ID:age]]
+Are you 18 or older?
+[[Choices]]
+Yes
+No
+
+[[Block:Experience]]
+
+[[Question:MC:SingleAnswer:Vertical]]
+[[ID:exp_years]]
+How long have you been investing or trading?
+[[Choices]]
+I haven't started yet
+Less than 1 year
+1 to 3 years
+More than 3 years
+
+[[Question:MC:SingleAnswer:Vertical]]
+[[ID:exp_frequency]]
+How often do you make trades or changes to your investments?
+[[Choices]]
+Rarely or never
+A few times a year
+About once a month
+Weekly or more
+
+[[Question:MC:SingleAnswer:Vertical]]
+[[ID:exp_method]]
+Which best describes how you decide what to buy or sell?
+[[Choices]]
+I don't have a method yet
+I mostly follow tips, news, or friends
+I have a few personal rules
+I follow a defined strategy or routine every time
+
+[[Question:MC:MultipleAnswer:Vertical]]
+[[ID:apps]]
+Which investing apps have you used in the last 12 months? Select all that apply.
+[[Choices]]
+Robinhood
+Webull
+Coinbase
+Fidelity
+Charles Schwab
+Cash App Investing
+Other
+None of these
+
+[[Block:Automation]]
+
+[[Question:MC:SingleAnswer:Horizontal]]
+[[ID:comfort]]
+How comfortable are you letting software take actions for you, rather than just giving suggestions?
+[[Choices]]
+1 - Not at all comfortable
+2
+3
+4
+5 - Completely comfortable
+
+[[Question:MC:MultipleAnswer:Vertical]]
+[[ID:automation_used]]
+Which of these have you used? Select all that apply.
+[[Choices]]
+AI assistants (ChatGPT, Claude, Gemini, etc.)
+Work or coding automation (scripts, coding agents, Zapier, etc.)
+Recurring buys or auto-invest
+A robo-advisor (Betterment, Wealthfront, Robinhood Strategies, etc.)
+Trading bots or automated trading rules
+None of these
+
+[[Question:MC:SingleAnswer:Vertical]]
+[[ID:agent_willing]]
+Would you consider letting an AI agent place trades for you, within limits you set?
+[[Choices]]
+Yes, I already do this
+Yes, I'd try it
+Maybe, depending on the controls
+No
+
+[[Block:Not for me]]
+
+[[Question:TE:Essay]]
+[[ID:not_for_me]]
+What would it take for you to consider letting an AI agent trade for you, if anything?
+
+[[Block:Open-ended]]
+
+[[Question:DB]]
+[[ID:open_intro]]
+Imagine an app where you set up an AI agent that can research investments and place trades for you, within limits you choose. Answer in your own words. Short answers are fine.
+
+[[Question:TE:Essay]]
+[[ID:what_could_go_wrong]]
+What could go wrong with an AI agent trading for you?
+
+[[Question:TE:Essay]]
+[[ID:ask_vs_act]]
+When should the agent ask you first, and when is it fine for it to act on its own?
+
+[[Question:TE:Essay]]
+[[ID:break_trust]]
+What would make you stop trusting it?
+
+[[Question:TE:Essay]]
+[[ID:responsibility]]
+If the agent lost money, who do you think would be responsible, and why?
+
+[[PageBreak]]
+
+[[Question:TE:SingleLine]]
+[[ID:robinhood_words]]
+What three words come to mind when you think of Robinhood? Separate them with commas.
+
+[[Question:TE:Essay]]
+[[ID:robinhood_ai]]
+If Robinhood made a product built around an AI agent, what would you expect it to look and feel like?
+
+[[Block:Interview opt-in]]
+
+[[Question:MC:SingleAnswer:Vertical]]
+[[ID:interview_optin]]
+Would you be willing to take part in a 30-minute remote interview if selected? Interviews happen over video call, and not everyone who says yes will be selected.
+[[Choices]]
+Yes
+No
+
+[[Block:Contact]]
+
+[[Question:TE:SingleLine]]
+[[ID:first_name]]
+First name
+
+[[Question:TE:SingleLine]]
+[[ID:email]]
+Email
+
+[[Question:MC:MultipleAnswer:Vertical]]
+[[ID:availability]]
+When are you usually free for a 30-minute call? (Eastern Time) Select all that apply.
+[[Choices]]
+Weekday mornings
+Weekday afternoons
+Weekday evenings
+Weekends
