@@ -130,6 +130,99 @@ const div=(n,num,title,sub)=>({name:num+'.0 · '+title,kind:'divider',page:n,gap
 
 ---
 
+### Session log: 2026-12-04 (Mac): restyle to match the Robinhood class deck
+
+**The old `Documentation` page and its builder are retired. Don't add to them.** The new deck is on the page **`Documentation v2 · class style`** (`99:213`). It copies the layout, voice and visual language of the Robinhood class deck (`c776RAITRokOVRPbggRkua`, section "Final Deck · Merged"). The only change is that Electric blue replaces the neon green.
+
+**Rules (from measuring the class deck):**
+- 1920×1080, a 100px margin, no footer, no page numbers. The Robinhood feather is 50px at (100, 980): accent on dark, near-black on light, white on dividers.
+- Font: **Inter** (the user's choice). Styles `Class/*`: Title 128, Headline 109, Body 60, Detail 40, Caption 29 Bold, Small 24.
+- Colours: collection **`Class deck`** (`VariableCollectionId:99:193`), modes Light `99:0` and Dark `99:1`. Dark bg #101426 and light bg #FFFFFF, as in the class deck. Accent #225FFF on light and #76A2FF on dark (these replace #00C805 and #CCFF00). Text #1C180D / #FFFFFF. Chip #225FFF with white text, or #76A2FF with #060917 text.
+- Dark slides tell the story, and the whole headline is accent. Light slides carry the analysis: the headline is near-black, with accent words.
+- Highlight key phrases with colour (`*asterisks*` in builder strings), never bold.
+- **Single column only. No grids, cards, tables or multi-column text.** If a topic is dense, split it into a sequence of slides (e.g. 01.21 What's in? → 01.22 What's out?), as the class deck does with Trust 1–6.
+
+**Layouts (the only ones):**
+| kind | Use | Shape |
+|---|---|---|
+| `q` | Question + answer | 109 question (2 lines max), 60 paragraph (~40 words max), phone on the right (dark slides add a 29 bold caption under the phone) |
+| `statement` | One big point or quote | Optional chip, 60 paragraph (or 128 with `big:true`) centred vertically, phone/image right |
+| `chip` | A sub-topic with detail | Chip, 60 question, 2–4 groups of 40px label / accent line / body line, optional phone. Keep the text bottom ≤ 945 (the builder returns `over`) |
+| `timeline` | Dates | 128 title, 60 lead, one row of stops (dot + rule, year, name, one line) |
+| `doc` | A document, transcript or spreadsheet | Optional chip, 60 question, optional 40 line, full-width image to y 940 |
+| `chart` | Numbers | Optional chip, 60 question, horizontal bars (label · bar · value), optional note |
+| `three` | Screens | Three phones, 29 bold accent captions above |
+| `divider` / `cover` | Chapter openers | Electric full bleed, white text |
+| `list` | Contents only | |
+
+**Images (owner's rule, 2026-12-04):** don't force an image on every slide. Most slides are text-only, or a chart or graph (`chart`). Images will mostly be photos of transcripts, spreadsheets and documents: use `doc` (a full-width image under the text), or `vis:{img}` on the right. Use the phone mockup only when a slide is about a specific app screen. Until the real images arrive, every box carries an `IMAGE · …` label.
+
+**Template:** follow `docs/thesis-template-toc.md`: chapter names, chapter order, the subject order inside chapters, and the cover line "A thesis submitted in partial fulfillment…". It also maps each template subject to its slide numbers.
+
+**Status:** done: 00 Front matter (cover, before you read, contents 1–3 with the kept sub-topics) and 01 Introduction (01.0–01.36, in template order). Next: chapters 02–11, ported from the old page's content in this style and in template order.
+
+**Builder** (paste the whole thing at the top of every `use_figma` call, then call `section(name, index, [specs])`. It appends to the section if it already exists):
+
+```js
+const VID={bg:'VariableID:99:194',text:'VariableID:99:195',accent:'VariableID:99:196',secondary:'VariableID:99:197','chip/bg':'VariableID:99:198','chip/text':'VariableID:99:199',line:'VariableID:99:200',bezel:'VariableID:99:201',screen:'VariableID:99:202','screen/label':'VariableID:99:203','divider/bg':'VariableID:99:204','divider/text':'VariableID:99:205'};
+const ST={Title:'S:1d5af79bfbe9398d0353e6827b4d0b4ec73ba34a,',Headline:'S:edd9ba27c23141d7c297cc5afe0098431a22b350,',Body:'S:f28b7071d989730f7102d7cdf3fd14df84368daa,',Detail:'S:0ca8cda16cd5128eb6d545d073f23dab6b6f0dfc,',Caption:'S:dbf52f5cc4201818bccd1d6c00a997084f5536d3,',Small:'S:4fd1f78cfce3c45b6d8c27389fecc17c5954c717,','Small bold':'S:043a471649ca8b82fd7d0d720fb84a15d11b8259,'};
+await Promise.all(['Regular','Bold'].map(s=>figma.loadFontAsync({family:'Inter',style:s})));
+const V={};for(const k in VID)V[k]=await figma.variables.getVariableByIdAsync(VID[k]);
+const COL=await figma.variables.getVariableCollectionByIdAsync('VariableCollectionId:99:193');
+const FEATHER=await figma.getNodeByIdAsync('75:196');
+const P=v=>figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}},'color',V[v]);
+const isAL=n=>n.layoutMode&&n.layoutMode!=='NONE';
+function T(par,s,style,color,w,o={}){const t=figma.createText();t.textStyleId=ST[style];let plain='',rg=[];s.split('*').forEach((p,i)=>{if(i%2)rg.push([plain.length,plain.length+p.length]);plain+=p;});t.characters=plain;t.fills=[P(color)];for(const[a,b]of rg)if(b>a)t.setRangeFills(a,b,[P(o.hl||'accent')]);par.appendChild(t);
+ if(w){t.resize(w,10);t.textAutoResize='HEIGHT';}else t.textAutoResize='WIDTH_AND_HEIGHT';
+ if(o.align)t.textAlignHorizontal=o.align;if(o.x!=null){t.x=o.x;t.y=o.y;}return t;}
+function COLM(f,x,y,w,gap){const c=figma.createAutoLayout('VERTICAL',{itemSpacing:gap});c.name='Text';c.fills=[];f.appendChild(c);c.resize(w,10);c.counterAxisSizingMode='FIXED';c.primaryAxisSizingMode='AUTO';c.x=x;c.y=y;return c;}
+function AL(dir,par,props){const a=figma.createAutoLayout(dir,props||{});a.fills=[];par.appendChild(a);return a;}
+function chip(par,label){const c=figma.createAutoLayout('HORIZONTAL',{paddingLeft:40,paddingRight:40,paddingTop:17,paddingBottom:17,cornerRadius:999});c.name='Chip';c.fills=[P('chip/bg')];par.appendChild(c);T(c,label,'Detail','chip/text');return c;}
+function feather(f,col){const i=FEATHER.createInstance();f.appendChild(i);i.fills=[];i.rescale(50/Math.max(i.width,i.height));i.x=100;i.y=980;i.findAll(n=>n.type==='VECTOR').forEach(v=>v.fills=[P(col)]);return i;}
+function phone(f,x,y,s,label,cap,capTop){const p=figma.createFrame();p.name='Phone · '+label;p.fills=[];p.clipsContent=false;f.appendChild(p);p.resize(475*s,947*s);p.x=x;p.y=y;
+ const R=(n,x,y,w,h,r,fill)=>{const q=figma.createRectangle();q.name=n;p.appendChild(q);q.resize(w*s,h*s);q.x=x*s;q.y=y*s;q.cornerRadius=r*s;q.fills=fill;return q;};
+ R('Volume Up',10.7,197,14,45,2.6,[P('bezel')]);R('Volume Down',10.7,275.5,14,73,2.6,[P('bezel')]);R('Power Button',10.7,367.7,14,73,2.6,[P('bezel')]);
+ R('Outer Bezel',16,16,443,915,60,[P('bezel')]);R('Inner Bezel',23.6,23.6,428,900,55.6,[{type:'SOLID',color:{r:0,g:0,b:0}}]);
+ const sc=figma.createFrame();sc.name='Screen';p.appendChild(sc);sc.layoutMode='VERTICAL';sc.primaryAxisSizingMode='FIXED';sc.counterAxisSizingMode='FIXED';sc.resize(402*s,874*s);sc.x=36.4*s;sc.y=36.4*s;sc.cornerRadius=42.8*s;sc.fills=[P('screen')];sc.clipsContent=true;sc.primaryAxisAlignItems='CENTER';sc.counterAxisAlignItems='CENTER';
+ T(sc,'IMAGE · '+label,'Caption','screen/label',Math.round(300*s),{align:'CENTER'});
+ if(cap){if(capTop)T(f,cap,'Caption','accent',Math.round(475*s),{x:x,y:y-44,align:'CENTER'});else T(f,cap,'Caption','text',Math.round(475*s),{x:x,y:y+947*s,align:'CENTER'});}
+ return p;}
+function imgbox(f,x,y,w,h,label){const b=figma.createFrame();b.name='Image · '+label;f.appendChild(b);b.layoutMode='VERTICAL';b.primaryAxisSizingMode='FIXED';b.counterAxisSizingMode='FIXED';b.resize(w,h);b.x=x;b.y=y;b.primaryAxisAlignItems='CENTER';b.counterAxisAlignItems='CENTER';b.cornerRadius=32;b.fills=[P('screen')];T(b,'IMAGE · '+label,'Caption','screen/label',w-120,{align:'CENTER'});return b;}
+function visual(f,s,dark){const v=s.vis;if(!v)return;
+ if(v.phone){if(dark)phone(f,1360,67,1,v.phone,v.cap);else phone(f,1360,124,410/475,v.phone);}
+ else if(v.img)imgbox(f,1100,100,720,830,v.img);
+ else if(v.three){const xs=[150,762,1373];v.three.forEach((t,i)=>phone(f,xs[i],118,417/475,t[1],t[0],true));}}
+function slide(s,sec,i){const f=figma.createFrame();f.name=s.name;sec.appendChild(f);f.resize(1920,1080);f.x=100+i*2020;f.y=100;f.clipsContent=true;
+ const dark=s.mode==='D';f.setExplicitVariableModeForCollection(COL,dark?'99:1':'99:0');
+ const div=s.kind==='divider'||s.kind==='cover';f.fills=[P(div?'divider/bg':'bg')];const hc=dark?'accent':'text';let c=null;
+ switch(s.kind){
+ case 'cover':{c=COLM(f,100,100,1400,24);T(c,s.head,'Title','divider/text',1400);T(c,s.lead,'Body','divider/text',1100);
+  const m=COLM(f,100,700,1600,10);for(const l of s.meta)T(m,l[0],l[1]||'Detail','divider/text',1600);m.y=940-m.height;break;}
+ case 'divider':{c=COLM(f,100,0,1500,24);T(c,s.num,'Body','divider/text');T(c,s.head,'Title','divider/text',1500);if(s.lead)T(c,s.lead,'Detail','divider/text',1200);c.y=Math.round((1080-c.height)/2);break;}
+ case 'q':{const v=s.vis;const hw=v?(v.img?950:1000):1500,bw=v?925:1300;c=COLM(f,100,100,hw,24);T(c,s.head,'Headline',hc,s.hw||hw);T(c,s.body,'Body','text',s.bw||bw);break;}
+ case 'statement':{const w=s.vis?950:1500;if(s.chip){const ch=chip(f,s.chip);ch.x=100;ch.y=100;}c=COLM(f,100,0,w,40);T(c,s.head,s.big?'Title':'Body',s.big?hc:'text',w);if(s.body)T(c,s.body,'Body','text',w);c.y=Math.max(230,Math.round((1080-c.height)/2));break;}
+ case 'chip':{const w=s.vis?1180:1500;c=COLM(f,100,100,w,32);chip(c,s.chip);T(c,s.head,'Body','text',w);const g=AL('VERTICAL',c,{itemSpacing:s.gg||44});g.name='Groups';g.layoutSizingHorizontal='FILL';
+  for(const it of s.groups){const gi=AL('VERTICAL',g,{itemSpacing:10});gi.layoutSizingHorizontal='FILL';if(it.l)T(gi,it.l,'Detail','text',w);if(it.a)T(gi,it.a,'Detail','accent',w);if(it.b)T(gi,it.b,'Detail','text',w);}break;}
+ case 'timeline':{const hd=T(f,s.head,'Title',hc,1339,{x:100,y:95});const ld=T(f,s.lead,'Body','text',s.lw||1100,{x:100,y:hd.y+hd.height+24});
+  const n=s.stops.length;const sw=Math.floor((s.vis?1180:1720)/n);const r=AL('HORIZONTAL',f,{itemSpacing:0});r.name='Timeline';
+  for(const st of s.stops){const k=AL('VERTICAL',r,{itemSpacing:16});k.resize(sw,10);k.counterAxisSizingMode='FIXED';k.primaryAxisSizingMode='AUTO';k.clipsContent=false;
+   const dl=AL('HORIZONTAL',k,{itemSpacing:0,counterAxisAlignItems:'CENTER'});dl.layoutSizingHorizontal='FILL';const dot=figma.createEllipse();dot.resize(16,16);dot.fills=[P(st.on?'accent':'line')];dl.appendChild(dot);const ln=figma.createRectangle();ln.resize(10,2);ln.fills=[P('line')];dl.appendChild(ln);ln.layoutSizingHorizontal='FILL';
+   const tx=AL('VERTICAL',k,{itemSpacing:6});tx.layoutSizingHorizontal='FILL';T(tx,st.y,'Small bold',st.on?'accent':'secondary',sw-32);T(tx,st.n,'Small bold','text',sw-32);T(tx,st.d,'Small','text',sw-32);}
+  r.x=100;r.y=Math.max(ld.y+ld.height+80,930-r.height);c={y:r.y,height:r.height};break;}
+ case 'list':{c=COLM(f,100,100,1500,48);T(c,s.head,'Headline',hc,1500);const l=AL('VERTICAL',c,{itemSpacing:12});l.layoutSizingHorizontal='FILL';for(const it of s.items)T(l,it,'Detail','text',1500);break;}
+ case 'doc':{c=COLM(f,100,100,1720,32);if(s.chip)chip(c,s.chip);T(c,s.head,'Body',dark?'accent':'text',1500);if(s.body)T(c,s.body,'Detail','text',1500);const top=Math.round(c.y+c.height+48);imgbox(f,100,top,1720,940-top,s.img);c={y:c.y,height:940-c.y};break;}
+ case 'chart':{c=COLM(f,100,100,1720,32);if(s.chip)chip(c,s.chip);T(c,s.head,'Body',dark?'accent':'text',1500);const rows=AL('VERTICAL',c,{itemSpacing:20});rows.name='Chart';rows.layoutSizingHorizontal='FILL';const mx=Math.max(...s.bars.map(b=>b.v));for(const b of s.bars){const r=AL('HORIZONTAL',rows,{itemSpacing:24,counterAxisAlignItems:'CENTER'});T(r,b.l,'Detail','text',440);const bar=figma.createRectangle();bar.name='Bar';bar.resize(Math.max(8,Math.round(1000*b.v/mx)),40);bar.cornerRadius=8;bar.fills=[P(b.on===false?'line':'accent')];r.appendChild(bar);T(r,b.d||String(b.v),'Detail',b.on===false?'text':'accent');}if(s.note)T(c,s.note,'Small','secondary',1500);break;}
+ }
+ visual(f,s,dark);
+ if(s.src)T(f,s.src,'Small','secondary',1100,{x:180,y:992});
+ feather(f,div?'divider/text':(dark?'accent':'text'));
+ const bottom=Math.round(c.y+c.height);return {id:f.id,name:s.name,bottom,over:bottom>945};}
+const page=await figma.getNodeByIdAsync('99:213');await figma.setCurrentPageAsync(page);
+function section(name,idx,slides){let sec=page.children.find(n=>n.type==='SECTION'&&n.name===name);if(!sec){sec=figma.createSection();sec.name=name;sec.x=0;sec.y=idx*1400;}const start=sec.children.length;const out=slides.map((s,i)=>slide(s,sec,start+i));sec.resizeWithoutConstraints(100+(start+slides.length)*2020,1280);return {section:sec.id,out};}
+```
+
+---
+
 ## Part 2: Chat transcript
 
 _The text of the conversation. Tool calls are condensed into "Steps" lines, and results and screenshots are omitted. Earlier context was summarised by the tool and isn't repeated here; Part 1 covers it._
