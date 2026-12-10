@@ -14,9 +14,7 @@ template = load(MAIN)
 doc = Doc(template, 'robinhood_avatars1')
 BG, GUIDE, AV, BADGE = ('Tint circles (delete layer to remove)', 'Perspective guides (non-printing)',
                        'Avatars', 'State badges')
-doc.layer(BG, 2); doc.layer(GUIDE, 5); doc.layer(AV, 0); doc.layer(BADGE, 3)
-doc.layers[GUIDE]['kind']['template'] = True
-doc.layers[GUIDE]['kind']['printable'] = False
+doc.layer(BG, 2); doc.layer(AV, 0); doc.layer(BADGE, 3)   # perspective sets (old 1-45) removed: no guide layer
 
 E = {50: '#F3F7FF', 100: '#E2ECFF', 200: '#C4D8FF', 300: '#9DBDFF', 400: '#76A2FF', 500: '#4E84FF',
      600: '#225FFF', 700: '#053DEB', 800: '#0027BC', 900: '#00198A', 950: '#000066'}
@@ -54,6 +52,7 @@ c, s = math.cos(YAW), math.sin(YAW)
 class Cam:
     pivot_z = 0.0
     flat = False          # front-on 2D: no camera, no extruded sides
+    shine_check = False   # drop the specular streak/glint where it would fall off the body
 cam = Cam()
 
 def P(u, v, z=0.0):
@@ -127,8 +126,17 @@ def dress(pg, face):
     run, _ = _inset_run(face, 18, lambda a, b: (-a * 0.5 - b * 0.87) > 0.35)      # upper-left rim light
     if len(run) > 2: face_line(pg, polyline(run), 12, WHITE)
     x0, y0 = cx - w / 2, cy - h / 2                     # specular streak + glint
-    face_fill(pg, capsule((x0 + w * 0.11, y0 + h * 0.18), (x0 + w * 0.21, y0 + h * 0.075), 22), WHITE)
-    face_fill(pg, circle(x0 + w * 0.27, y0 + h * 0.06, 9), WHITE)
+    streak = capsule((x0 + w * 0.11, y0 + h * 0.18), (x0 + w * 0.21, y0 + h * 0.075), 22)
+    glint = circle(x0 + w * 0.27, y0 + h * 0.06, 9)
+    if cam.shine_check:                                  # robots 07-18: keep the shine only where it lands on the glass
+        body = flatten(face, 12)
+        on = lambda shp: all(inside(body, x, y) for poly in flatten(shp, 8) for x, y in poly)
+        if not on(streak): return
+        face_fill(pg, streak, WHITE)
+        if on(glint): face_fill(pg, glint, WHITE)
+        return
+    face_fill(pg, streak, WHITE)
+    face_fill(pg, glint, WHITE)
 
 def face_fill(pg, shape, fill, stroke=None, w=0, layer=AV):
     doc.add(pg, layer, proj(shape), fill, stroke, w)
@@ -313,6 +321,190 @@ def hex_bot(pg, st):
     face_line(pg, [arc((540, 662), 46, math.radians(25), math.radians(155))])
     return (240, 330, 840, 790), 150
 
+# ---------------- more robots (07-18): same glass recipe, new silhouettes. Front-on only.
+def _upper_meet(c1, r1, c2, r2):
+    """Upper intersection point of two circles (y down)."""
+    d = math.dist(c1, c2); a = (r1 * r1 - r2 * r2 + d * d) / (2 * d); h = math.sqrt(r1 * r1 - a * a)
+    mx, my = c1[0] + a * (c2[0] - c1[0]) / d, c1[1] + a * (c2[1] - c1[1]) / d
+    p, q = (mx + h * (c2[1] - c1[1]) / d, my - h * (c2[0] - c1[0]) / d), (mx - h * (c2[1] - c1[1]) / d, my + h * (c2[0] - c1[0]) / d)
+    return p if p[1] < q[1] else q
+
+def _ang(c, p):
+    a = math.atan2(p[1] - c[1], p[0] - c[0])
+    return a + 2 * math.pi if a < 0 else a          # (pi, 2pi) = the upper half, y down
+
+def cloud_shape(x0=250, x1=830, y1=800, r=110):
+    """Three lobes over a rounded base, built from true arcs: crisp dips, few anchors."""
+    L, rl = (x0 + 140, 500), 140
+    Mc, rm = (550, 420), 170
+    R, rr = (x1 - 130, 510), 130
+    lm, mr = _upper_meet(L, rl, Mc, rm), _upper_meet(Mc, rm, R, rr)
+    segs = line((x0, y1 - r), (x0, L[1]))
+    segs += arc(L, rl, math.pi, _ang(L, lm))
+    segs += arc(Mc, rm, _ang(Mc, lm), _ang(Mc, mr))
+    segs += arc(R, rr, _ang(R, mr), 2 * math.pi)
+    segs += line((x1, R[1]), (x1, y1 - r))
+    segs += arc((x1 - r, y1 - r), r, 0, math.pi / 2)
+    segs += line((x1 - r, y1), (x0 + r, y1))
+    segs += arc((x0 + r, y1 - r), r, math.pi / 2, math.pi)
+    return [segs]
+
+def eyes2(pg, kind, xs, y, st, seed=0, size=1.0, base=None):
+    """Eye kinds beyond pill/round. Working = the same slit glancing right, for every kind."""
+    if st == 'Working' or kind in ('pill', 'round'):
+        if st == 'Working' and size != 1.0:
+            for i, ex in enumerate(xs):
+                glow(pg, ex + 14 * size, y - 10, 22 * size, 58 * size, seed=seed + i, base=base)
+                face_fill(pg, capsule((ex - 10 * size, y - 10), (ex + 38 * size, y - 10), 30 * size), ST.get('eye', E[50]))
+            return
+        return eyes(pg, kind, xs, y, st, seed)
+    for i, ex in enumerate(xs):
+        if kind == 'square':
+            h = 27 * size
+            glow(pg, ex, y, h, h + 38, seed=seed + i, base=base)
+            face_fill(pg, rrect(ex - h, y - h, ex + h, y + h, 12 * size), ST.get('eye', E[50]))
+        elif kind == 'big':
+            glow(pg, ex, y, 44 * size, 92 * size, seed=seed + i, base=base)
+            face_fill(pg, circle(ex, y, 46 * size), ST.get('eye', E[50]))
+        elif kind == 'tall':
+            glow(pg, ex, y, 26, 62, seed=seed + i, base=base)
+            face_fill(pg, capsule((ex, y - 34), (ex, y + 34), 40), ST.get('eye', E[50]))
+
+def bolts(pg, pts):
+    for p in pts: face_fill(pg, circle(*p, 12), ST['bolt'], ST['line'], ST['detail_w'])
+
+def smile(pg, cx, cy, r=44):
+    face_line(pg, [arc((cx, cy), r, math.radians(25), math.radians(155))])
+
+def octo_bot(pg, st):
+    pts = [(540 + 280 * math.cos(math.radians(22.5 + 45 * k)), 560 + 280 * math.sin(math.radians(22.5 + 45 * k))) for k in range(8)]
+    prism(pg, fillet_poly(pts, [40] * 8), 150, main=True)
+    antenna(pg, (470, 302), (420, 196), 75, 30, st != 'Idle')
+    visor = rrect(345, 455, 735, 615, 80); face_fill(pg, visor, ST['visor'])
+    eyes(pg, 'round', (465, 615), 535, st, seed=70)
+    smile(pg, 540, 668)
+    return None, 150
+
+def shield_bot(pg, st):
+    front = fillet_poly([(300, 330), (780, 330), (780, 600), (540, 830), (300, 600)], [64, 64, 150, 70, 150])
+    prism(pg, front, 150, main=True)
+    antenna(pg, (540, 330), (540, 214), 75, 32, st != 'Idle')
+    visor = rrect(350, 430, 730, 590, 72); face_fill(pg, visor, ST['visor'])
+    eyes(pg, 'pill', (462, 618), 510, st, seed=80)
+    face_line(pg, polyline([(540, 640), (540, 740)]))
+    bolts(pg, [(352, 382), (728, 382)])
+    return None, 150
+
+def arch_bot(pg, st):
+    front = fillet_poly([(290, 815), (290, 300), (790, 300), (790, 815)], [70, 250, 250, 70])
+    prism(pg, front, 160, main=True)
+    visor = rrect(345, 470, 735, 640, 60); face_fill(pg, visor, ST['visor'])
+    eyes2(pg, 'square', (460, 620), 555, st, seed=90)
+    for gx in (470, 540, 610): face_line(pg, polyline([(gx, 700), (gx, 752)]))
+    face_fill(pg, circle(540, 365, 18), ST['bolt'], ST['line'], ST['detail_w'])
+    return None, 160
+
+def cloud_bot(pg, st):
+    front = cloud_shape()
+    prism(pg, front, 150, main=True)
+    visor = rrect(340, 520, 740, 680, 80); face_fill(pg, visor, ST['visor'])
+    eyes(pg, 'round', (465, 615), 600, st, seed=100)
+    for cx in (300, 780): face_fill(pg, ellipse(cx, 720, 26, 14), ST.get('cheek', E[400]))
+    return None, 150
+
+def goggle_bot(pg, st):
+    front = rrect(240, 370, 840, 770, 150)
+    prism(pg, front, 150, main=True)
+    for lx in (415, 665):
+        face_fill(pg, circle(lx, 560, 122), ST['part'], ST['line'], ST['line_w'])
+        face_fill(pg, circle(lx, 560, 96), ST['visor'])
+    eyes2(pg, 'big' if st != 'Working' else 'pill', (415, 665), 560, st, seed=110, size=0.75)
+    face_fill(pg, rrect(510, 545, 570, 575, 14), ST['part'], ST['line'], ST['detail_w'])
+    return None, 150
+
+def cyclops_bot(pg, st):
+    front = rrect(290, 320, 790, 800, 170)
+    prism(pg, front, 160, main=True)
+    b, m, t = (600, 320), (600, 250), (690, 200)
+    doc.add(pg, AV, polyline([P(*b), P(*m)]), None, ST.get('stem', ST['side']), OUTLINE, closed=False)
+    antenna(pg, m, t, 80, 30, st != 'Idle')
+    visor = circle(540, 545, 140); face_fill(pg, visor, ST['part'], ST['line'], ST['line_w'])
+    face_fill(pg, circle(540, 545, 112), ST['visor'])
+    if st == 'Working':
+        glow(pg, 560, 545, 30, 80, seed=120)
+        face_fill(pg, capsule((505, 545), (615, 545), 40), ST.get('eye', E[50]))
+    else:
+        glow(pg, 540, 545, 50, 100, seed=120)
+        face_fill(pg, circle(540, 545, 52), ST.get('eye', E[50]))
+    smile(pg, 540, 690, 40)
+    return None, 160
+
+def bunny_bot(pg, st):
+    for ex, tilt in ((430, -18), (650, 18)):
+        ear = capsule((ex, 420), (ex + tilt, 170), 96)
+        prism(pg, ear, 60, ST['body'], ST['side'])
+        face_fill(pg, capsule((ex, 390), (ex + tilt * 0.9, 210), 40), ST.get('edge_in', ST['side']))
+    front = rrect(290, 390, 790, 830, 160)
+    prism(pg, front, 160, main=True)
+    visor = rrect(355, 520, 725, 680, 80); face_fill(pg, visor, ST['visor'])
+    eyes(pg, 'round', (465, 615), 600, st, seed=130)
+    for cx in (330, 750): face_fill(pg, ellipse(cx, 740, 26, 14), ST.get('cheek', E[400]))
+    smile(pg, 540, 718, 34)
+    return None, 160
+
+def tri_bot(pg, st):
+    front = fillet_poly([(540, 250), (850, 810), (230, 810)], [110, 90, 90])
+    prism(pg, front, 150, main=True)
+    antenna(pg, (540, 300), (540, 178), 75, 30, st != 'Idle')
+    visor = rrect(372, 560, 708, 710, 70); face_fill(pg, visor, ST['visor'])
+    eyes(pg, 'pill', (470, 610), 635, st, seed=140)
+    face_fill(pg, circle(540, 470, 16), ST['bolt'], ST['line'], ST['detail_w'])
+    return None, 150
+
+def wide_bot(pg, st):
+    for b, t in (((420, 410), (360, 280)), ((660, 410), (720, 280))):
+        antenna(pg, b, t, 75, 26, st != 'Idle')
+    front = rrect(200, 410, 880, 730, 160)
+    prism(pg, front, 150, main=True)
+    visor = rrect(285, 480, 795, 660, 90); face_fill(pg, visor, ST['visor'])
+    eyes2(pg, 'tall', (430, 650), 570, st, seed=150)
+    bolts(pg, [(240, 570), (840, 570)])
+    return None, 150
+
+def bulb_bot(pg, st):
+    prism(pg, rrect(450, 760, 630, 820, 22), 80, ST['foot'], ST['part_side'])
+    prism(pg, rrect(420, 700, 660, 768, 26), 80, ST['part'], ST['part_side'])
+    front = circle(540, 480, 250)
+    prism(pg, front, 150, main=True)
+    visor = rrect(360, 410, 720, 570, 80); face_fill(pg, visor, ST['visor'])
+    eyes2(pg, 'square', (465, 615), 490, st, seed=160, size=0.9)
+    for gx in (480, 600): face_line(pg, polyline([(gx, 712), (gx, 756)]))
+    return None, 150
+
+def diamond_bot(pg, st):
+    front = fillet_poly([(540, 250), (840, 560), (540, 870), (240, 560)], [90, 90, 90, 90])
+    prism(pg, front, 150, main=True)
+    antenna(pg, (540, 300), (540, 176), 75, 28, st != 'Idle')
+    visor = rrect(360, 490, 720, 630, 70); face_fill(pg, visor, ST['visor'])
+    eyes(pg, 'pill', (466, 614), 560, st, seed=170)
+    smile(pg, 540, 680, 34)
+    return None, 150
+
+def stack_bot(pg, st):
+    body = rrect(370, 640, 710, 830, 60)
+    prism(pg, body, 120, ST['part'], ST['part_side'])
+    for gy in (705, 745, 785): face_line(pg, polyline([(450, gy), (630, gy)]))
+    front = rrect(290, 290, 790, 660, 110)
+    prism(pg, front, 160, main=True)
+    antenna(pg, (540, 290), (540, 186), 80, 30, st != 'Idle')
+    visor = rrect(345, 375, 735, 575, 76); face_fill(pg, visor, ST['visor'])
+    eyes(pg, 'pill', (462, 618), 475, st, seed=180)
+    return None, 160
+
+MORE = [('Octo', octo_bot), ('Shield', shield_bot), ('Arch', arch_bot), ('Cloud', cloud_bot),
+        ('Goggles', goggle_bot), ('Cyclops', cyclops_bot), ('Bunny', bunny_bot), ('Tri', tri_bot),
+        ('Wide', wide_bot), ('Bulb', bulb_bot), ('Diamond', diamond_bot), ('Stack', stack_bot)]
+
 def badge(pg):
     cx, cy = 872, 208
     doc.add(pg, BADGE, circle(cx, cy, 124), WHITE)
@@ -355,28 +547,15 @@ def place(label, fn, st, x, y):
     if not cam.flat: guides(pg, bbox, depth)
     if st == 'Needs approval': badge(pg)
 
-for row, (name, fn) in enumerate(ROBOTS):
+# The set: Electric Glass, front-on. (The ink and clear-glass explorations, old artboards 1-45,
+# were deleted 2026-12-10; robots3d_v4 / git history keeps how they were drawn.)
+cam.flat = True
+ST.clear(); ST.update(REVERSE_STYLE)
+ALL = ROBOTS + MORE
+for row, (name, fn) in enumerate(ALL):
+    cam.shine_check = row >= len(ROBOTS)               # new robots only
     for col, st in enumerate(STATES):
-        place(f'Robot {row + 1:02d} {name} - {st}', fn, st, col * 1180, row * 1180)
-
-ST.clear(); ST.update(GLASS_STYLE)
-GY = 6 * 1180 + 400                                   # glass section starts below the ink set
-for col, (name, fn) in enumerate(ROBOTS):
-    place(f'Glass {col + 1:02d} {name} - Idle', fn, 'Idle', col * 1180, GY)
-for col, st in enumerate(STATES):
-    place(f'Glass States - Block - {st}', block, st, col * 1180, GY + 1180)
-
-cam.flat = True                                       # front-on glass, all robots, all states
-FY = GY + 2 * 1180 + 400
-for row, (name, fn) in enumerate(ROBOTS):
-    for col, st in enumerate(STATES):
-        place(f'Glass 2D {row + 1:02d} {name} - {st}', fn, st, col * 1180, FY + row * 1180)
-
-ST.clear(); ST.update(REVERSE_STYLE)                  # reversed glass: electric body, frosted visor
-RY = FY + 6 * 1180 + 400
-for row, (name, fn) in enumerate(ROBOTS):
-    for col, st in enumerate(STATES):
-        place(f'Electric Glass {row + 1:02d} {name} - {st}', fn, st, col * 1180, RY + row * 1180)
+        place(f'Avatar {row + 1:02d} {name} - {st}', fn, st, col * 1180, row * 1180)
 
 # Document perspective grid set to the same two-point setup (aligns with artboard 1 at the origin).
 g = doc.d['document']['unknown'].setdefault('perspectiveGrid', {})
@@ -393,5 +572,5 @@ if os.environ.get('SVG_DIR'):                         # export a range of artboa
     for i in range(lo - 1, hi):
         name = doc.d['document']['artboards'][i]['name']
         fn = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
-        export_svg(doc, i, os.path.join(os.environ['SVG_DIR'], f'{i + 1:02d}-{fn}.svg'), name)
+        export_svg(doc, i, os.path.join(os.environ['SVG_DIR'], f'{fn}.svg'), name)
 print(f'artboards {len(doc.pages)} objects {doc.next_id}  horizon y={HORIZON_Y:.1f}  VP left x={VP_LEFT:.1f}  VP right x={VP_RIGHT:.1f}')
